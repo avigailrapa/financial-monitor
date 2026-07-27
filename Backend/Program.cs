@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Backend.Hubs;
 using Backend.Models;
 using Backend.Services;
 
@@ -17,6 +18,15 @@ builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy => policy
+        .WithOrigins("http://localhost:5173")
+        .AllowAnyHeader()
+        .AllowAnyMethod()
+        .AllowCredentials());
+});
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -26,6 +36,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("Frontend");
 
 app.MapPost("/api/transactions", async (CreateTransactionRequest request, ITransactionService service) =>
 {
@@ -38,6 +49,8 @@ app.MapPost("/api/transactions", async (CreateTransactionRequest request, ITrans
 app.MapGet("/api/transactions", (ITransactionStore store) => Results.Ok(store.GetAll()));
 
 app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
+
+app.MapHub<TransactionHub>("/hubs/transactions");
 
 app.Run();
 

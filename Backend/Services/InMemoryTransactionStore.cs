@@ -1,21 +1,13 @@
 using Backend.Models;
 
 namespace Backend.Services;
-public class InMemoryTransactionStore : ITransactionStore
+public class InMemoryTransactionStore(int capacity = 1000) : ITransactionStore
 {
     private readonly List<Transaction> _transactions = [];
     private readonly ReaderWriterLockSlim _lock = new(LockRecursionPolicy.NoRecursion);
-    private readonly int _capacity;
-
-    public InMemoryTransactionStore(int capacity = 1000)
-    {
-        if (capacity <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(capacity), capacity, "Capacity must be positive.");
-        }
-
-        _capacity = capacity;
-    }
+    private readonly int _capacity = capacity > 0
+        ? capacity
+        : throw new ArgumentOutOfRangeException(nameof(capacity), capacity, "Capacity must be positive.");
 
     public void Add(Transaction transaction)
     {
