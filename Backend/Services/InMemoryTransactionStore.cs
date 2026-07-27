@@ -3,7 +3,7 @@ using Backend.Models;
 namespace Backend.Services;
 public class InMemoryTransactionStore : ITransactionStore
 {
-    private readonly List<Transaction> _transactions = new();
+    private readonly List<Transaction> _transactions = [];
     private readonly ReaderWriterLockSlim _lock = new(LockRecursionPolicy.NoRecursion);
     private readonly int _capacity;
 
@@ -39,7 +39,7 @@ public class InMemoryTransactionStore : ITransactionStore
         _lock.EnterReadLock();
         try
         {
-            return _transactions.ToArray();
+            return [.. _transactions];
         }
         finally
         {

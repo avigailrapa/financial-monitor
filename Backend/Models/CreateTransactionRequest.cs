@@ -4,5 +4,5 @@ public record CreateTransactionRequest(
     Guid? TransactionId,
     decimal Amount,
     string Currency,
-    TransactionStatus Status,
+    string Status,
     DateTimeOffset? Timestamp);
