@@ -1,0 +1,70 @@
+.add-page {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.add-page__subtitle {
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.add-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.add-form input,
+.add-form select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.add-form button,
+.add-actions button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.add-form button:disabled,
+.add-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.add-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.add-status {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.add-status--success {
+  color: #2e7d32;
+}
+
+.add-status--error {
+  color: #c62828;
+}

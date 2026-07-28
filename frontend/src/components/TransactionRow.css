@@ -1,0 +1,31 @@
+.transaction-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 120px 100px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.transaction-row--header {
+  font-weight: 600;
+  color: var(--text-h);
+  border-bottom: 2px solid var(--border);
+  height: 40px;
+}
+
+.transaction-row__id {
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.transaction-row__amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.transaction-row__time {
+  color: var(--text);
+  font-size: 13px;
+}

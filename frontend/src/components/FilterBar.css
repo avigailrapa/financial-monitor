@@ -1,0 +1,21 @@
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.filter-bar__button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter-bar__button--active {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+}

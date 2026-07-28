@@ -1,0 +1,14 @@
+.transaction-grid {
+  display: flex;
+  flex-direction: column;
+  height: 60vh;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.transaction-grid__empty {
+  padding: 24px;
+  color: var(--text);
+  text-align: center;
+}
