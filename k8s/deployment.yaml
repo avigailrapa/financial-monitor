@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: financial-monitor-backend
+  labels:
+    app: financial-monitor-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: financial-monitor-backend
+  template:
+    metadata:
+      labels:
+        app: financial-monitor-backend
+    spec:
+      containers:
+        - name: backend
+          image: financial-monitor-backend:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ConnectionStrings__Redis
+              value: "redis:6379"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
