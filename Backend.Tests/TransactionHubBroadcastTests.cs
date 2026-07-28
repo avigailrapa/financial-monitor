@@ -1,7 +1,10 @@
 using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Backend.Models;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.SignalR.Client;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Backend.Tests;
 
@@ -20,6 +23,11 @@ public class TransactionHubBroadcastTests : IClassFixture<WebApplicationFactory<
             .WithUrl(new Uri(client.BaseAddress!, "/hubs/transactions"), options =>
             {
                 options.HttpMessageHandlerFactory = _ => _factory.Server.CreateHandler();
+            })
+            .AddJsonProtocol(options =>
+            {
+                options.PayloadSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+                options.PayloadSerializerOptions.Converters.Add(new JsonStringEnumConverter());
             })
             .Build();
         await connection.StartAsync();
