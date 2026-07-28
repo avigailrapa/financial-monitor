@@ -8,14 +8,9 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Backend.Tests;
 
-public class TransactionHubBroadcastTests : IClassFixture<WebApplicationFactory<Program>>
+public class TransactionHubBroadcastTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
-    private readonly WebApplicationFactory<Program> _factory;
-
-    public TransactionHubBroadcastTests(WebApplicationFactory<Program> factory)
-    {
-        _factory = factory;
-    }
+    private readonly WebApplicationFactory<Program> _factory = factory;
 
     private async Task<HubConnection> ConnectAsync(HttpClient client)
     {

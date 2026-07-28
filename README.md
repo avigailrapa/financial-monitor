@@ -59,7 +59,7 @@ See [`docs/adr/0001-distributed-realtime-sync.md`](docs/adr/0001-distributed-rea
 ```bash
 docker compose up --build
 ```
-This starts `redis`, `backend1` (port 8081), and `backend2` (port 8082). A client connected to backend2's hub receives broadcasts triggered by POSTs to backend1 — proving the cross-pod fan-out works.
+This starts `redis`, `backend1` (port 8081), `backend2` (port 8082), and `frontend` (port 8090, served via nginx, built against `backend1`). Open `http://localhost:8090/monitor` and `http://localhost:8090/add` — a client connected to backend2's hub receives broadcasts triggered by POSTs to backend1, proving the cross-pod fan-out works.
 
 **Kubernetes**: `k8s/deployment.yaml` (3 replicas, resource limits, `/health` readiness & liveness probes) and `k8s/service.yaml` show how this would deploy to a cluster.
 

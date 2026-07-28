@@ -5,14 +5,9 @@ using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace Backend.Tests;
 
-public class TransactionsEndpointTests : IClassFixture<WebApplicationFactory<Program>>
+public class TransactionsEndpointTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
-    private readonly HttpClient _client;
-
-    public TransactionsEndpointTests(WebApplicationFactory<Program> factory)
-    {
-        _client = factory.CreateClient();
-    }
+    private readonly HttpClient _client = factory.CreateClient();
 
     [Fact]
     public async Task PostTransaction_ValidPayload_Returns201WithStoredTransaction()
