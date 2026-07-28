@@ -7,11 +7,17 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddSignalR().AddJsonProtocol(options =>
+var signalRBuilder = builder.Services.AddSignalR().AddJsonProtocol(options =>
 {
     options.PayloadSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
     options.PayloadSerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
+
+var redisConnectionString = builder.Configuration.GetConnectionString("Redis");
+if (!string.IsNullOrWhiteSpace(redisConnectionString))
+{
+    signalRBuilder.AddStackExchangeRedis(redisConnectionString);
+}
 
 builder.Services.AddSingleton<ITransactionStore, InMemoryTransactionStore>();
 builder.Services.AddScoped<ITransactionService, TransactionService>();
