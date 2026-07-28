@@ -1,7 +1,8 @@
 .transaction-grid {
   display: flex;
   flex-direction: column;
-  height: 60vh;
+  flex: 1;
+  min-height: 0;
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
